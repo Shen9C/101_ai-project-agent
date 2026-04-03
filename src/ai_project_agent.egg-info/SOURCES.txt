@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+src/ai_project_agent/__init__.py
+src/ai_project_agent/__main__.py
+src/ai_project_agent.egg-info/PKG-INFO
+src/ai_project_agent.egg-info/SOURCES.txt
+src/ai_project_agent.egg-info/dependency_links.txt
+src/ai_project_agent.egg-info/requires.txt
+src/ai_project_agent.egg-info/top_level.txt
+tests/test_main.py
