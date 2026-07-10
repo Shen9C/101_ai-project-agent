@@ -193,6 +193,33 @@ dependencies: []
 - [ ] `pytest` 通过
 - [ ] `ruff check .` 通过
 
+### Skill A1: 项目初始化引导（project-init）
+
+**位置**: `skills/project-init/SKILL.md`
+
+**触发词汇**: 初始化项目、项目背景、新建项目、项目配置、开始新项目
+
+**依赖技能**: `bootstrap`
+
+**触发场景**:
+- 新项目启动，需要收集项目背景信息
+- 已有项目需要补充结构化的项目描述
+- 团队成员需要快速了解项目上下文
+
+**执行步骤**:
+1. 按模板收集 5 项必要信息（项目名称、描述、技术栈、目标、用户）和 5 项扩展信息
+2. 生成项目背景摘要，请用户确认
+3. 自动更新 pyproject.toml、README.md、CHANGELOG.md
+4. 创建 specs/PROJECT.md 保存完整项目背景
+5. 根据技术栈配置 AGENTS.md 质量门禁
+
+**验收清单**:
+- [ ] 5 项必要信息已全部收集
+- [ ] 用户已确认项目背景摘要
+- [ ] pyproject.toml 已更新
+- [ ] specs/PROJECT.md 已创建
+- [ ] AGENTS.md 质量门禁已配置
+
 ### Skill B: 增量需求开发（incremental-feature）
 
 **位置**: `skills/incremental-feature/SKILL.md`

@@ -30,6 +30,7 @@ Agent 根据任务描述中的关键词自动匹配相关 Skills，触发词汇�
 | Skill | 触发词汇 |
 |-------|----------|
 | `bootstrap` | 新项目、初始化、bootstrap、setup |
+| `project-init` | 初始化项目、项目背景、新建项目、项目配置、开始新项目 |
 | `bugfix` | 修复、bugfix、缺陷、问题 |
 | `incremental-feature` | 新功能、功能开发、增量开发、feature |
 | `review` | 审查、review、代码检查、质量检查 |
