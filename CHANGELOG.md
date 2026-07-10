@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v0.1.0] - 2026-07-10
 
 ### Added
 
@@ -23,6 +23,17 @@ All notable changes to this project will be documented in this file.
     - `security-policy`：安全策略，集成安全扫描和 OPA 策略
   - 创建 `docs/harness-engineering.md`，提供完整的实施指南
   - 更新 `README.md`，增加 Harness Engineering 特性说明
+- **Skills 扩展**（2026-07-10）：
+  - 新增 `business-process`：业务流程编排技能
+  - 新增 `impact-analysis`：全维度影响分析技能（10 个维度清单）
+  - 更新 `AGENTS.md`：新增 1.4 Skills 触发词汇映射表、planner 全维度影响分析职责、标准开发流程新增影响分析步骤
+  - 更新 `SKILLS.md`：注册新 Skill，补充所有 Skill 的触发词汇、执行步骤和验收清单
+- **架构决策**（2026-07-10）：
+  - 评估 Agent 架构演进路径（ReAct + Planner-Executor + Multi-Agent）
+  - 调研 Rust Agent 生态（echo-agent、ADK-Rust、Awaken 等）
+  - 决策：采用 **AGENTS.md + SKILL.md 协议层** 方案，以 Trae IDE 作为 Agent 运行时
+  - 删除已创建的 `agents/` Rust crate 代码，保留 `specs/20260710-agent-framework.md` 作为参考
+  - 更新 `AGENTS.md` 第 6 章：Agent 运行时能力映射（Trae 内置能力 vs 协议层）
 
 ### Changed
 

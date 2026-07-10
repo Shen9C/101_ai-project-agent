@@ -147,3 +147,27 @@ skill-name/
 - 相关文档（README.md、SKILLS.md、CHANGELOG.md）已更新。
 - Skills 的使用说明和示例已完善。
 - 技术决策和设计变更已记录。
+
+## 6. Agent 运行时
+
+本项目使用 **Trae IDE** 作为 Agent 运行时，AGENTS.md + SKILL.md 即为协议层。
+
+### 6.1 运行时能力映射
+
+| Agent 范式 | Trae 内置能力 | 本项目协议层 |
+|------------|--------------|-------------|
+| ReAct（行动） | Read/Write/RunCommand/Grep/Glob 工具 | SKILL.md 执行步骤定义 |
+| Planner-Executor（规划） | TodoWrite + Task 工具 | AGENTS.md 迭代流程 |
+| Multi-Agent（协作） | Task 子代理并行 | AGENTS.md 角色协作模式 |
+
+### 6.2 执行流程
+
+1. **Skill 匹配**：Trae 读取 AGENTS.md 触发词映射表，自动加载匹配的 SKILL.md
+2. **任务拆解**：按 AGENTS.md 2.1 标准开发流程，由 planner 角色拆解任务
+3. **并行判断**：识别可并行执行的子任务组，使用 Task 工具分派
+4. **执行**：按 SKILL.md 定义的执行步骤，使用 Trae 内置工具执行
+5. **聚合**：汇总各 Agent 结果，生成最终输出
+
+### 6.3 扩展说明
+
+如需脱离 Trae 独立运行（CLI/Web 服务），可参考 `specs/20260710-agent-framework.md` 中的 echo-agent 方案构建独立运行时。
