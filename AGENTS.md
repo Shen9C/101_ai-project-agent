@@ -6,7 +6,7 @@
 
 ### 1.1 核心角色
 
-- `planner`: 负责需求拆解、迭代范围定义、风险清单、技能（Skills）选择与编排。
+- `planner`: 负责需求拆解、迭代范围定义、风险清单、技能（Skills）选择与编排、全维度影响分析。
 - `builder`: 负责实现代码与重构，遵循选定的 Skills 规范。
 - `reviewer`: 负责质量检查、测试策略、回归风险评估、Skills 验证。
 - `release`: 负责变更记录、版本号与发布检查、Skills 版本管理。
@@ -23,6 +23,23 @@
 - Agent 根据任务类型自动发现和加载相关 Skills
 - Skills 可以包含可执行脚本（`scripts/`）、参考资料（`references/`）和资源文件（`assets/`）
 
+### 1.4 Skills 触发词汇
+
+Agent 根据任务描述中的关键词自动匹配相关 Skills，触发词汇映射如下：
+
+| Skill | 触发词汇 |
+|-------|----------|
+| `bootstrap` | 新项目、初始化、bootstrap、setup |
+| `bugfix` | 修复、bugfix、缺陷、问题 |
+| `incremental-feature` | 新功能、功能开发、增量开发、feature |
+| `review` | 审查、review、代码检查、质量检查 |
+| `ci-cd-pipeline` | CI/CD、流水线、自动化部署、持续集成 |
+| `continuous-verification` | 持续验证、部署验证、监控、健康检查 |
+| `security-policy` | 安全策略、安全检查、合规、访问控制 |
+| `subagent-orchestration` | 子 Agent、编排、协作、分解任务 |
+| `business-process` | 业务流程、工作流、流程编排、业务处理 |
+| `impact-analysis` | 影响分析、全维度评估、适配检查、风险评估 |
+
 ## 2. 迭代流程
 
 ### 2.1 标准开发流程
@@ -31,10 +48,11 @@
 
 1. 在 `specs/` 新建需求文件：`YYYYMMDD-<feature>.md`
 2. 在需求文件内写明：背景、目标、范围、验收标准、风险。
-3. 由 `planner` 产出任务清单（可直接放在需求文件内），并识别所需的 Skills。
-4. 由 `builder` 加载相关 Skills，实现并补充测试。
-5. 由 `reviewer` 运行质量检查，验证 Skills 的正确使用，并记录结论。
-6. 由 `release` 更新 `CHANGELOG.md`，更新 Skills 版本信息。
+3. 由 `planner` 执行全维度影响分析（加载 `impact-analysis` Skill），评估数据模型、API、安全、性能、CI/CD、监控、文档、业务流程、配置、向后兼容等维度的适配需求。
+4. 由 `planner` 产出任务清单（可直接放在需求文件内），并识别所需的 Skills。
+5. 由 `builder` 加载相关 Skills，实现并补充测试。
+6. 由 `reviewer` 运行质量检查，验证 Skills 的正确使用，并记录结论。
+7. 由 `release` 更新 `CHANGELOG.md`，更新 Skills 版本信息。
 
 ### 2.2 Skills 工作流编排
 

@@ -4,7 +4,7 @@ description: 增量需求开发技能，用于新增功能或修改现有行为�
 version: 1.0.0
 author: AI Project Agent
 tags: [feature, development, incremental, harness-engineering]
-dependencies: []
+dependencies: ["impact-analysis"]
 triggers: ["新功能", "功能开发", "增量开发", "feature"]
 ---
 
